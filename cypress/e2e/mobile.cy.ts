@@ -152,6 +152,50 @@ describe('Mobile Responsiveness Tests', () => {
     });
   });
 
+  it('should zoom the viewer image and allow scrolling to inspect it', () => {
+    cy.viewport(667, 375);
+    cy.contains('Projects').click();
+    cy.get('mat-expansion-panel-header').contains('MDARD LPS').click();
+    cy.get('button[aria-label="View MDARD LPS image"]').click();
+
+    let fittedImageWidth = 0;
+    cy.get('.image-viewer-content img').then(($image) => {
+      fittedImageWidth = $image[0].getBoundingClientRect().width;
+    });
+
+    cy.get('.image-viewer-zoom-toggle').click()
+      .should('have.attr', 'aria-pressed', 'true')
+      .and('have.attr', 'aria-label', 'Zoom out of MDARD LPS');
+    cy.get('.image-viewer-content img').should(($image) => {
+      expect($image[0].getBoundingClientRect().width).to.be.greaterThan(fittedImageWidth);
+    });
+    cy.get('.image-viewer-content').should(($content) => {
+      expect($content[0].scrollWidth).to.be.greaterThan($content[0].clientWidth);
+    });
+    cy.get('.image-viewer-header button[aria-label="Close image viewer"]').should('be.visible');
+
+    cy.get('.image-viewer-zoom-toggle').click()
+      .should('have.attr', 'aria-pressed', 'false')
+      .and('have.attr', 'aria-label', 'Zoom in on MDARD LPS');
+  });
+
+  it('should clean up the viewer after repeated open and close cycles', () => {
+    cy.viewport(1280, 900);
+    cy.contains('Projects').click();
+    cy.get('mat-expansion-panel-header').contains('MDARD LPS').click();
+
+    for (let cycle = 0; cycle < 6; cycle++) {
+      cy.get('button[aria-label="View MDARD LPS image"]').click();
+      cy.get('.image-viewer-zoom-toggle').click();
+      cy.get('.image-viewer-zoom-toggle').click();
+      cy.get('.image-viewer-header button[aria-label="Close image viewer"]').click();
+      cy.get('.image-viewer-dialog').should('not.exist');
+      cy.get('.cdk-overlay-backdrop').should('not.exist');
+    }
+
+    cy.get('main').should('be.visible');
+  });
+
   it('should keep the image viewer close button visible with a long title', () => {
     cy.viewport(320, 568);
     cy.contains('Projects').click();

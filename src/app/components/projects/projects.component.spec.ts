@@ -232,8 +232,22 @@ describe('ProjectsComponent', () => {
       expect(viewerImage).toBeTruthy();
       expect(viewerImage.alt).toBe('Rhyme');
       expect(viewerImage.getAttribute('src')).toBe('assets/images/rhyme.png');
-      expect(document.body.querySelector('.image-viewer-header button')?.getAttribute('aria-label'))
+      component.openImageViewer('assets/images/mdard.png', 'MDARD LPS');
+      expect(document.body.querySelectorAll('.cdk-overlay-pane.image-viewer-dialog')).toHaveLength(1);
+      expect(document.body.querySelector('.image-viewer-header button[aria-label="Close image viewer"]')
+        ?.getAttribute('aria-label'))
         .toBe('Close image viewer');
+      expect(document.body.querySelector('.image-viewer-zoom-toggle')?.getAttribute('aria-label'))
+        .toBe('Zoom in on Rhyme');
+
+      const zoomButton = document.body.querySelector('.image-viewer-zoom-toggle') as HTMLButtonElement;
+      zoomButton.click();
+      fixture.detectChanges();
+
+      expect(zoomButton.getAttribute('aria-pressed')).toBe('true');
+      expect(zoomButton.getAttribute('aria-label')).toBe('Zoom out of Rhyme');
+      expect(document.body.querySelector('.image-viewer-content')?.classList)
+        .toContain('image-viewer-content-zoomed');
     });
 
     it('should apply dark-img class to header image when in dark mode', () => {
