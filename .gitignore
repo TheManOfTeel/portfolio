@@ -44,5 +44,5 @@ Thumbs.db
 
 # Build artifacts & logs
 test-output.log
-/cypress/screenshots
-/test-results
+/cypress/screenshots/
+/test-results/
