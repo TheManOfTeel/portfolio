@@ -118,10 +118,13 @@ describe('Mobile Responsiveness Tests', () => {
           const imageRect = image.getBoundingClientRect();
           const surface = pane.querySelector('.mat-mdc-dialog-surface') as HTMLElement;
           const viewportWidth = win.document.documentElement.clientWidth;
+          const viewportHeight = win.visualViewport?.height ?? win.document.documentElement.clientHeight;
           const viewportCenter = viewportWidth / 2;
 
           expect(paneRect.left).to.be.greaterThan(0);
           expect(paneRect.right).to.be.lessThan(viewportWidth);
+          expect(paneRect.top).to.be.at.least(0);
+          expect(paneRect.bottom).to.be.at.most(viewportHeight);
           expect(paneRect.left + paneRect.width / 2).to.be.closeTo(viewportCenter, 2);
           expect(imageRect.left + imageRect.width / 2).to.be.closeTo(viewportCenter, 3);
           expect(imageRect.top).to.be.greaterThan(paneRect.top);
