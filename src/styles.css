@@ -190,6 +190,11 @@ h1, h2, h3, h4, h5, h6, p {
   padding: 8px;
 }
 
+.image-viewer-dialog .mat-mdc-dialog-surface {
+  border: 1px solid var(--mat-sys-outline-variant);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+}
+
 .intro-image {
   max-height: 180px;
 }
@@ -227,6 +232,8 @@ h1, h2, h3, h4, h5, h6, p {
 
   .image-viewer-dialog .mat-mdc-dialog-surface {
     border-radius: 0;
+    border: 0;
+    box-shadow: none;
   }
 
   .image-viewer-dialog .image-viewer-content {
