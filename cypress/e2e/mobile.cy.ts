@@ -219,6 +219,16 @@ describe('Mobile Responsiveness Tests', () => {
     });
   });
 
+  it('should not add leading whitespace to a wrapped title on an iPhone Pro viewport', () => {
+    cy.viewport(393, 852);
+    cy.contains('Projects').click();
+    cy.get('mat-expansion-panel-header').contains('Relativity Review Center').click();
+    cy.get('button[aria-label="View Relativity Review Center image"]').click();
+
+    cy.get('.image-viewer-header h2').should('have.text', 'Relativity Review Center');
+    cy.get('.image-viewer-header button[aria-label="Close image viewer"]').should('be.visible');
+  });
+
   describe('Touch and Gesture Support', () => {
     beforeEach(() => {
       cy.viewport('iphone-6');

@@ -64,7 +64,7 @@
 
 <ng-template #imageViewer let-data>
   <div class="image-viewer-header">
-    <h2 mat-dialog-title> {{ data.title }}</h2>
+    <h2 mat-dialog-title>{{ data.title }}</h2>
     <button mat-icon-button type="button" class="image-viewer-zoom-toggle" (click)="toggleImageZoom(data)"
       [attr.aria-label]="(data.zoomed ? 'Zoom out of ' : 'Zoom in on ') + data.title"
       [attr.aria-pressed]="data.zoomed">
