@@ -135,6 +135,23 @@ describe('Mobile Responsiveness Tests', () => {
     });
   });
 
+  it('should not show horizontal overflow in the image viewer', () => {
+    cy.viewport(1280, 900);
+    cy.contains('Projects').click();
+    cy.get('mat-expansion-panel-header').contains('MDARD LPS').click();
+    cy.get('button[aria-label="View MDARD LPS image"]').click();
+
+    cy.get('.mat-mdc-dialog-surface').should(($surface) => {
+      const surface = $surface[0];
+      expect(surface.scrollWidth).to.be.at.most(surface.clientWidth);
+    });
+
+    cy.get('.image-viewer-content').should(($content) => {
+      const content = $content[0];
+      expect(content.scrollWidth).to.be.at.most(content.clientWidth);
+    });
+  });
+
   it('should keep the image viewer close button visible with a long title', () => {
     cy.viewport(320, 568);
     cy.contains('Projects').click();

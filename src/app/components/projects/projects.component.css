@@ -41,7 +41,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: min(90vw, 1100px);
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   height: auto;
   max-height: none;
   box-sizing: border-box;
@@ -53,6 +55,7 @@
   width: 100%;
   height: auto;
   max-height: min(78vh, 850px);
+  margin-bottom: var(--image-viewer-gutter, 16px);
   object-fit: contain;
 }
 
