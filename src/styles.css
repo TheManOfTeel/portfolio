@@ -216,41 +216,8 @@ h1, h2, h3, h4, h5, h6, p {
 }
 
 @media (orientation: landscape) and (max-height: 500px) {
-  .cdk-overlay-pane.image-viewer-dialog {
-    width: 100vw !important;
-    height: calc(var(--vh, 1vh) * 100) !important;
-    max-width: 100vw !important;
-    max-height: calc(var(--vh, 1vh) * 100) !important;
-  }
-
-  .image-viewer-dialog .mat-mdc-dialog-container,
-  .image-viewer-dialog .mat-mdc-dialog-surface {
-    width: 100%;
-    height: 100%;
-    max-height: none;
-  }
-
-  .image-viewer-dialog .mat-mdc-dialog-surface {
-    border-radius: 0;
-    border: 0;
-    box-shadow: none;
-  }
-
-  .image-viewer-dialog .image-viewer-content {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    max-height: none;
-    padding: 8px;
-  }
-
-  .image-viewer-dialog .image-viewer-header {
-    padding-inline: 8px;
-  }
-
   .image-viewer-dialog .image-viewer-content img {
-    max-width: calc(100vw - 16px) !important;
-    max-height: calc(var(--vh, 1vh) * 100 - 5.5rem) !important;
+    max-height: calc(95vh - 5.5rem) !important;
   }
 }
 

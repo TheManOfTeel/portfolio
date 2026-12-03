@@ -107,6 +107,32 @@ describe('Mobile Responsiveness Tests', () => {
       cy.contains('About').should('be.visible');
       cy.get('mat-toolbar').should('be.visible');
     });
+
+    it('should center the image viewer within a landscape viewport', () => {
+      cy.viewport(667, 375);
+      cy.contains('Projects').click();
+      cy.get('mat-expansion-panel-header').contains('MDARD LPS').click();
+      cy.get('button[aria-label="View MDARD LPS image"]').click();
+
+      cy.window().then((win) => {
+        cy.get('.cdk-overlay-pane.image-viewer-dialog').should(($pane) => {
+          const pane = $pane[0];
+          const paneRect = pane.getBoundingClientRect();
+          const image = pane.querySelector('.image-viewer-content img') as HTMLImageElement;
+          const imageRect = image.getBoundingClientRect();
+          const surface = pane.querySelector('.mat-mdc-dialog-surface') as HTMLElement;
+          const viewportCenter = win.innerWidth / 2;
+
+          expect(paneRect.left).to.be.greaterThan(0);
+          expect(paneRect.right).to.be.lessThan(win.innerWidth);
+          expect(paneRect.left + paneRect.width / 2).to.be.closeTo(viewportCenter, 2);
+          expect(imageRect.left + imageRect.width / 2).to.be.closeTo(viewportCenter, 3);
+          expect(imageRect.top).to.be.greaterThan(paneRect.top);
+          expect(imageRect.bottom).to.be.lessThan(paneRect.bottom);
+          expect(surface.scrollHeight).to.be.at.most(surface.clientHeight + 1);
+        });
+      });
+    });
   });
 
   describe('Touch and Gesture Support', () => {

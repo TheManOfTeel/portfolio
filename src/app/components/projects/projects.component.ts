@@ -214,7 +214,7 @@ export class ProjectsComponent {
     this.dialog.open(this.imageViewer, {
       data: { src, title },
       ariaLabel: `View ${title} image`,
-      width: 'fit-content',
+      width: 'min(90vw, 1100px)',
       maxWidth: '95vw',
       maxHeight: '95vh',
       panelClass: 'image-viewer-dialog'
