@@ -20,7 +20,6 @@ describe('Mobile Responsiveness Tests', () => {
 
     it('should show icon buttons instead of text buttons', () => {
       cy.get('button mat-icon').should('have.length.greaterThan', 0);
-      // On mobile, text labels might not be visible for some buttons
       cy.get('button').should('be.visible');
     });
 
@@ -40,12 +39,9 @@ describe('Mobile Responsiveness Tests', () => {
     });
 
     it('should maintain functionality in mobile view', () => {
-      // Test dark mode toggle
-      cy.get('button').first().click(); // Dark mode icon button
-      // Verify that clicking the button had some effect (page still functional)
+      cy.get('button').first().click();
       cy.get('body').should('be.visible');
 
-      // Test tab switching
       cy.contains('Projects').click();
       cy.get('app-projects').should('be.visible');
     });
@@ -121,10 +117,11 @@ describe('Mobile Responsiveness Tests', () => {
           const image = pane.querySelector('.image-viewer-content img') as HTMLImageElement;
           const imageRect = image.getBoundingClientRect();
           const surface = pane.querySelector('.mat-mdc-dialog-surface') as HTMLElement;
-          const viewportCenter = win.innerWidth / 2;
+          const viewportWidth = win.document.documentElement.clientWidth;
+          const viewportCenter = viewportWidth / 2;
 
           expect(paneRect.left).to.be.greaterThan(0);
-          expect(paneRect.right).to.be.lessThan(win.innerWidth);
+          expect(paneRect.right).to.be.lessThan(viewportWidth);
           expect(paneRect.left + paneRect.width / 2).to.be.closeTo(viewportCenter, 2);
           expect(imageRect.left + imageRect.width / 2).to.be.closeTo(viewportCenter, 3);
           expect(imageRect.top).to.be.greaterThan(paneRect.top);
@@ -147,15 +144,13 @@ describe('Mobile Responsiveness Tests', () => {
 
     it('should handle accordion panel interactions on mobile', () => {
       cy.viewport('iphone-6');
-      // Navigate to About section
       cy.contains('About').click({ force: true });
+      // Let the accordion transition finish before interacting with its panel.
       cy.wait(300);
-      // Verify we can see accordion panels
       cy.get('mat-expansion-panel').should('have.length.greaterThan', 0);
-      // Click first accordion to expand
       cy.get('mat-expansion-panel-header').first().click({ force: true });
+      // Let the expansion transition finish before checking the panel.
       cy.wait(500);
-      // Verify the panel is interactive
       cy.get('mat-expansion-panel').should('exist');
     });
   });

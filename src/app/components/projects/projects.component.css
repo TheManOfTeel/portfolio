@@ -1,4 +1,3 @@
-/* Center all images in the projects component */
 .image-container {
   display: flex;
   justify-content: center;

@@ -205,11 +205,22 @@ export class ProjectsComponent {
     )
   ];
 
+  /**
+   * Opens a project's GitHub repository in a new tab.
+   *
+   * @param repo The repository name.
+   */
   openRepository(repo: string): void {
     const url = `https://github.com/TheManOfTeel/${repo}`;
     window.open(url, '_blank');
   }
 
+  /**
+   * Opens an image in the responsive media viewer.
+   *
+   * @param src The image URL.
+   * @param title The image title displayed in the viewer.
+   */
   openImageViewer(src: string, title: string): void {
     this.dialog.open(this.imageViewer, {
       data: { src, title },
@@ -221,20 +232,44 @@ export class ProjectsComponent {
     });
   }
 
+  /**
+   * Indicates whether the project timeline ends in the present.
+   *
+   * @param project The project to check.
+   * @returns Whether the timeline ends in `Present`.
+   */
   isCurrentlyActive(project: Project): boolean {
     return project.timeline?.endsWith('Present') ?? false;
   }
 
+  /**
+   * Indicates whether the project is marked as enterprise work.
+   *
+   * @param project The project to check.
+   * @returns Whether the project's subtext identifies it as enterprise work.
+   */
   isEnterpriseProject(project: Project): boolean {
     return project.subtext?.includes('Enterprise') ?? false;
   }
 
+  /**
+   * Returns the status label shown beside the project title.
+   *
+   * @param project The project to classify.
+   * @returns `Active`, `Prior Position`, or `Inactive`.
+   */
   getCurrentlyActiveHeader(project: Project): string {
     return this.isCurrentlyActive(project)
     ? 'Active' : this.isEnterpriseProject(project)
       ? 'Prior Position' : 'Inactive';
   }
 
+  /**
+   * Returns the project type label shown beside the project title.
+   *
+   * @param project The project to classify.
+   * @returns `Enterprise` or `Personal`.
+   */
   getEnterpriseProjectHeader(project: Project): string {
     return this.isEnterpriseProject(project) ? 'Enterprise' : 'Personal';
   }

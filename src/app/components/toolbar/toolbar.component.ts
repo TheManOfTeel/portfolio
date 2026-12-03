@@ -28,6 +28,9 @@ export class ToolbarComponent {
 
   constructor(public stateService: StateService) {}
 
+  /**
+   * Opens the resume PDF in a new tab.
+   */
   downloadResume(): void {
     window.open('assets/cv/Resume.pdf', '_blank');
   }

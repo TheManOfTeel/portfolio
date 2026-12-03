@@ -57,7 +57,6 @@ describe('AppComponent', () => {
   describe('ngOnInit', () => {
     beforeEach(() => {
       jest.spyOn(stateService, 'isMobile');
-      // Mock window.matchMedia for all tests in this describe block
       Object.defineProperty(window, 'matchMedia', {
         writable: true,
         value: jest.fn().mockImplementation(query => ({

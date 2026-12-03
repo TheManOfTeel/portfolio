@@ -197,7 +197,6 @@ describe('ProjectsComponent', () => {
     it('should render first project as expanded by default', () => {
       const compiled = fixture.nativeElement as HTMLElement;
       const firstPanel = compiled.querySelector('mat-expansion-panel');
-      // Note: Checking expanded state might require more complex DOM inspection
       expect(firstPanel).toBeTruthy();
     });
 
@@ -205,7 +204,6 @@ describe('ProjectsComponent', () => {
       const compiled = fixture.nativeElement as HTMLElement;
       const panels = compiled.querySelectorAll('mat-expansion-panel');
 
-      // Check first panel has project information
       const firstPanel = panels[0];
       const content = firstPanel.querySelector('.accordion-content');
       expect(content).toBeTruthy();

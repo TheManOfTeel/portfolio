@@ -17,6 +17,9 @@ export class AppComponent {
 
   constructor(public stateService: StateService) {}
 
+  /**
+   * Initializes responsive state and applies the system color-scheme preference.
+   */
   ngOnInit(): void {
     this.stateService.isMobile();
     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");

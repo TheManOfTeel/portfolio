@@ -31,7 +31,6 @@ describe('ProjectsComponent', () => {
   });
 
   it('should display project panels with proper headers', () => {
-    // Check that first project is expanded by default
     cy.contains('Rhyme').should('be.visible');
     cy.contains('Active').should('be.visible');
     cy.contains('Enterprise').should('be.visible');
@@ -59,17 +58,13 @@ describe('ProjectsComponent', () => {
   });
 
   it('should expand and collapse all panels', () => {
-    // Initially first panel should be expanded
     cy.contains('Rhyme').should('be.visible');
 
-    // Click expand all
     cy.contains('Expand All').click();
     cy.contains('Portfolio').should('be.visible');
     cy.contains('EHS Insight').should('be.visible');
 
-    // Click collapse all
     cy.contains('Collapse All').click();
-    // First panel should still be expanded, others collapsed
     cy.contains('Rhyme').should('be.visible');
     cy.contains('Portfolio').should('not.be.visible');
   });
@@ -77,32 +72,26 @@ describe('ProjectsComponent', () => {
   it('should display different project types correctly', () => {
     cy.contains('Expand All').click();
 
-    // Check for enterprise projects
     cy.contains('Enterprise').should('be.visible');
 
-    // Check for personal projects
     cy.contains('Personal').should('be.visible');
   });
 
   it('should display project status indicators', () => {
     cy.contains('Expand All').click();
 
-    // Check for active projects
     cy.contains('Active').should('be.visible');
 
-    // Check for inactive projects
     cy.contains('Prior Position').should('be.visible');
   });
 
   it('should handle mobile layout expand/collapse buttons', () => {
     cy.viewport('iphone-6');
 
-    // Should show icon buttons instead of text buttons
     cy.get('button mat-icon').should('exist');
   });
 
   it('should apply dark mode styling to images', () => {
-    // Mock dark mode
     cy.window().then((win) => {
       const stateService = win['ng'].getInjector(win.document.querySelector('app-projects')).get(StateService);
       stateService.isDarkMode.set(true);
@@ -113,7 +102,6 @@ describe('ProjectsComponent', () => {
   it('should display project descriptions with proper formatting', () => {
     cy.contains('Expand All').click();
 
-    // Check that descriptions are displayed
     cy.contains('Engineered a single-page application').should('be.visible');
     cy.contains('Developed scalable .NET Core APIs').should('be.visible');
   });
@@ -130,7 +118,6 @@ describe('ProjectsComponent', () => {
   it('should handle projects without images', () => {
     cy.contains('Expand All').click();
 
-    // Some projects don't have images
     cy.get('mat-expansion-panel').should('have.length.greaterThan', 5);
   });
 

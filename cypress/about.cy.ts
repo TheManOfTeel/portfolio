@@ -62,32 +62,25 @@ describe('AboutComponent', () => {
   });
 
   it('should expand and collapse accordion panels', () => {
-    // Initially, summary should be expanded
     cy.contains('Full Stack Software Engineer').should('be.visible');
 
-    // Click expand all
     cy.contains('Expand All').click();
-    cy.contains('C#').should('be.visible'); // Skills should be visible
-    cy.contains('Software Engineer').should('be.visible'); // Experience should be visible
+    cy.contains('C#').should('be.visible');
+    cy.contains('Software Engineer').should('be.visible');
 
-    // Click collapse all
     cy.contains('Collapse All').click();
-    // Panels should collapse (summary might stay expanded)
     cy.contains('C#').should('not.be.visible');
   });
 
   it('should handle mobile layout expand/collapse buttons', () => {
-    // Mock mobile viewport
     cy.viewport('iphone-6');
 
-    // Should show icon buttons instead of text buttons
     cy.get('button mat-icon').should('exist');
   });
 
   it('should display skills with proper formatting', () => {
     cy.contains('Expand All').click();
 
-    // Check that skills are displayed as comma-separated lists
     cy.contains('C#, Java, JavaScript, TypeScript, SQL, Python').should('be.visible');
     cy.contains('Angular, React, Vue.js, HTML5, CSS3').should('be.visible');
   });
@@ -95,16 +88,13 @@ describe('AboutComponent', () => {
   it('should display experience with proper structure', () => {
     cy.contains('Expand All').click();
 
-    // Check position titles and dates
     cy.contains('Software Engineer — July 2025 - Present').should('be.visible');
     cy.contains('Software Engineer — March 2024 - July 2025').should('be.visible');
 
-    // Check that tasks are displayed as bullet points
     cy.get('mat-expansion-panel ul li').should('have.length.greaterThan', 0);
   });
 
   it('should apply dark mode styling to images', () => {
-    // Mock dark mode
     cy.window().then((win) => {
       const stateService = win['ng'].getInjector(win.document.querySelector('app-about')).get(StateService);
       stateService.isDarkMode.set(true);
@@ -114,7 +104,6 @@ describe('AboutComponent', () => {
 
   it('should calculate years of experience correctly', () => {
     cy.contains('Expand All').click();
-    // The summary should contain a number for years of experience
     cy.get('.accordion-content p').first().invoke('text').should('match', /\d+ years of experience/);
   });
 

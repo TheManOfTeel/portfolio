@@ -1,6 +1,5 @@
-/* Fix for iOS Safari white bar at bottom */
+/* Use dynamic viewport units to avoid the iOS Safari bottom-bar gap. */
 :root {
-  /* Set --vh to 1% of the viewport height */
   --vh: 1vh;
   --font-family-base: 'Inconsolata', monospace;
 }
@@ -11,7 +10,6 @@
   }
 }
 
-/* Responsive helpers */
 @media (max-width: 600px) {
   .footer-toolbar, .footer-bar {
     min-height: 48px;
@@ -35,7 +33,6 @@
 }
 
 html, body {
-  /* Use the custom --vh variable for full height */
   height: calc(var(--vh, 1vh) * 100);
   min-height: 100%;
   box-sizing: border-box;
@@ -47,7 +44,6 @@ html, body {
   -ms-text-size-adjust: 100%;
 }
 body {
-  /* Add padding for iOS safe area at the bottom */
   padding-bottom: env(safe-area-inset-bottom);
   margin: 0;
   --text-color: #000000;
@@ -74,7 +70,6 @@ body.dark-theme {
   --mat-icon-color: #eee;
 }
 
-/* Main content width and centering */
 .main-div {
   width: min(85%, 1100px);
   margin-left: auto;
@@ -96,7 +91,6 @@ body.dark-theme {
   }
 }
 
-/* Layout and scaling classes */
 .main-layout {
   min-height: calc(var(--vh, 1vh) * 100);
   display: flex;
@@ -106,12 +100,12 @@ body.dark-theme {
 
 .content {
   flex: 1 0 auto;
-  padding-bottom: min(56px + env(safe-area-inset-bottom), 10vh); /* Footer height, max 10vh */
+  /* Reserve fixed-footer space, capped on short viewports. */
+  padding-bottom: min(56px + env(safe-area-inset-bottom), 10vh);
   width: 100%;
   box-sizing: border-box;
 }
 
-/* Footer and toolbar overrides */
 .footer-bar {
   background: var(--mat-sys-surface);
   border: none;
@@ -150,7 +144,6 @@ body.dark-theme {
   margin-left: auto;
 }
 
-/* Theme and typography */
 h1, h2, h3, h4, h5, h6, p {
   color: var(--text-color);
 }
@@ -221,7 +214,7 @@ h1, h2, h3, h4, h5, h6, p {
   }
 }
 
-/* Ensure last card clears the fixed footer */
+/* Keep the final card clear of the fixed footer. */
 .main-div .card:last-child,
 .content .card:last-child {
   margin-bottom: calc(28px + env(safe-area-inset-bottom));

@@ -59,7 +59,6 @@ describe('ToolbarComponent', () => {
   });
 
   it('should toggle dark mode', () => {
-    // Get initial state
     cy.get('button').contains(/Mode/).then(($btn) => {
       const initialMode = $btn.text();
 
@@ -85,12 +84,10 @@ describe('ToolbarComponent', () => {
   it('should handle mobile layout', () => {
     cy.viewport('iphone-6');
 
-    // Should show icon buttons instead of text buttons
     cy.get('button mat-icon').should('have.length.greaterThan', 0);
   });
 
   it('should download resume when button is clicked', () => {
-    // Mock window.open
     cy.window().then((win) => {
       cy.stub(win, 'open').as('windowOpen');
     });
@@ -106,15 +103,12 @@ describe('ToolbarComponent', () => {
   });
 
   it('should maintain tab state when switching', () => {
-    // Switch to projects
     cy.contains('Projects').click();
     cy.get('app-projects').should('be.visible');
 
-    // Switch back to about
     cy.contains('About').click();
     cy.get('app-about').should('be.visible');
 
-    // Switch to projects again
     cy.contains('Projects').click();
     cy.get('app-projects').should('be.visible');
   });
@@ -130,7 +124,6 @@ describe('ToolbarComponent', () => {
   });
 
   it('should handle keyboard navigation', () => {
-    // Tab navigation should work
     cy.get('mat-tab-group').focus();
     cy.get('body').type('{tab}');
     cy.get('mat-tab').first().should('have.focus');
