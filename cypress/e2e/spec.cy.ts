@@ -30,18 +30,16 @@ describe('Portfolio Application E2E Tests', () => {
 
   describe('Navigation and Tabs', () => {
     it('should switch between About and Projects tabs', () => {
-      // Start on About
-      cy.contains('About').should('be.visible');
-      cy.contains('Welcome!').should('be.visible');
+      const tabs = 'mat-tab-group .mat-mdc-tab';
 
-      // Switch to Projects
-      cy.contains('Projects').click();
-      cy.contains('Welcome!').should('not.be.visible');
-      cy.get('h2').contains('Projects').should('be.visible');
+      cy.get(tabs).eq(0).should('have.attr', 'aria-selected', 'true');
+      cy.get('app-about h2').should('be.visible').and('contain.text', 'Welcome!');
 
-      // Switch back to About
-      cy.contains('About').click();
-      cy.contains('Welcome!').should('be.visible');
+      cy.get(tabs).eq(1).click().should('have.attr', 'aria-selected', 'true');
+      cy.get('app-projects h2').should('be.visible').and('contain.text', 'Notable Projects');
+
+      cy.get(tabs).eq(0).click().should('have.attr', 'aria-selected', 'true');
+      cy.get('app-about h2').should('be.visible').and('contain.text', 'Welcome!');
     });
 
     it('should maintain tab state on page refresh', () => {
