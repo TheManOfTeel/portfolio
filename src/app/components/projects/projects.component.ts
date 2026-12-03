@@ -1,23 +1,24 @@
-import { Component } from '@angular/core';
+import { Component, TemplateRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatExpansionModule } from '@angular/material/expansion';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { StateService } from '../../services/state/state.service';
 import { Project } from '../../models/project';
 
 @Component({
   selector: 'app-projects',
   standalone: true,
-  imports: [CommonModule, MatCardModule, MatButtonModule, MatIconModule, MatExpansionModule],
+  imports: [CommonModule, MatCardModule, MatButtonModule, MatIconModule, MatExpansionModule, MatDialogModule],
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.css'
 })
 export class ProjectsComponent {
-  constructor(public stateService: StateService) {}
+  @ViewChild('imageViewer') private imageViewer!: TemplateRef<{ $implicit: { src: string; title: string } }>;
 
-  private readonly imgDefaultStyle = { 'max-width': '100%', 'max-height': 'min(70vh, 400px)', 'display': 'block', 'object-fit': 'contain' };
+  constructor(public stateService: StateService, private dialog: MatDialog) {}
 
   public projects: Project[] = [
     new Project(
@@ -47,7 +48,7 @@ export class ProjectsComponent {
       50 provider organizations and recovering ~1,400 stalled cases through event replay.`,
       `Enterprise application developed while at Rhyme.`,
       'assets/images/rhyme.png',
-      this.imgDefaultStyle,
+      undefined,
       undefined
     ),
     new Project(
@@ -71,7 +72,7 @@ export class ProjectsComponent {
       reduction in total data processing time and database round-trips.`,
       `Enterprise application developed while at StarTex Software.`,
       'assets/images/ehs-insight.png',
-      this.imgDefaultStyle,
+      undefined,
       undefined
     ),
     new Project(
@@ -95,7 +96,7 @@ export class ProjectsComponent {
       thread pool utilization, driving a 35% overall increase in system ingestion throughput.`,
       'Enterprise application developed while at Relativity.',
       'assets/images/review-center.png',
-      this.imgDefaultStyle,
+      undefined,
       undefined
     ),
     new Project(
@@ -122,7 +123,7 @@ export class ProjectsComponent {
       authorized external applications to access and integrate with the generated licensing data.`,
       'Enterprise application developed while at Kunz, Leigh & Associates.',
       'assets/images/mdard.png',
-      { 'max-width':'15%', 'max-height':'15%' },
+      undefined,
       undefined
     ),
     new Project(
@@ -134,7 +135,7 @@ export class ProjectsComponent {
       in TypeScript using the Angular framework, and a SQL database.`,
       'Enterprise application developed while at Kunz, Leigh & Associates.',
       'assets/images/msp.png',
-      { 'max-width':'20%', 'max-height':'20%' },
+      { 'max-width': 'min(100%, 250px)' },
       undefined
     ),
     new Project(
@@ -152,7 +153,7 @@ export class ProjectsComponent {
       data storage.`,
       'Enterprise application developed while at Kunz, Leigh & Associates.',
       'assets/images/mdard.png',
-      { 'max-width':'15%', 'max-height':'15%' },
+      undefined,
       undefined
     ),
     new Project(
@@ -204,25 +205,71 @@ export class ProjectsComponent {
     )
   ];
 
+  /**
+   * Opens a project's GitHub repository in a new tab.
+   *
+   * @param repo The repository name.
+   */
   openRepository(repo: string): void {
     const url = `https://github.com/TheManOfTeel/${repo}`;
     window.open(url, '_blank');
   }
 
+  /**
+   * Opens an image in the responsive media viewer.
+   *
+   * @param src The image URL.
+   * @param title The image title displayed in the viewer.
+   */
+  openImageViewer(src: string, title: string): void {
+    this.dialog.open(this.imageViewer, {
+      data: { src, title },
+      ariaLabel: `View ${title} image`,
+      width: 'min(90vw, 1100px)',
+      maxWidth: '95vw',
+      maxHeight: '95vh',
+      panelClass: 'image-viewer-dialog'
+    });
+  }
+
+  /**
+   * Indicates whether the project timeline ends in the present.
+   *
+   * @param project The project to check.
+   * @returns Whether the timeline ends in `Present`.
+   */
   isCurrentlyActive(project: Project): boolean {
     return project.timeline?.endsWith('Present') ?? false;
   }
 
+  /**
+   * Indicates whether the project is marked as enterprise work.
+   *
+   * @param project The project to check.
+   * @returns Whether the project's subtext identifies it as enterprise work.
+   */
   isEnterpriseProject(project: Project): boolean {
     return project.subtext?.includes('Enterprise') ?? false;
   }
 
+  /**
+   * Returns the status label shown beside the project title.
+   *
+   * @param project The project to classify.
+   * @returns `Active`, `Prior Position`, or `Inactive`.
+   */
   getCurrentlyActiveHeader(project: Project): string {
     return this.isCurrentlyActive(project)
     ? 'Active' : this.isEnterpriseProject(project)
       ? 'Prior Position' : 'Inactive';
   }
 
+  /**
+   * Returns the project type label shown beside the project title.
+   *
+   * @param project The project to classify.
+   * @returns `Enterprise` or `Personal`.
+   */
   getEnterpriseProjectHeader(project: Project): string {
     return this.isEnterpriseProject(project) ? 'Enterprise' : 'Personal';
   }

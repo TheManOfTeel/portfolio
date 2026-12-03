@@ -11,6 +11,9 @@ export class StateService {
   public isMobilePortrait = signal(false);
   public isDarkMode = signal(false);
 
+  /**
+   * Tracks whether the handset portrait breakpoint currently matches.
+   */
   isMobile(): void {
     this.responsive.observe([
       Breakpoints.HandsetPortrait
@@ -19,11 +22,17 @@ export class StateService {
     });
   }
 
+  /**
+   * Toggles the application theme and the matching body class.
+   */
   toggleDarkTheme(): void {
     this.isDarkMode.update(value => !value);
     document.body.classList.toggle('dark-theme');
   }
 
+  /**
+   * Smoothly scrolls the viewport to the top.
+   */
   scrollToTop(): void {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }

@@ -20,21 +20,23 @@ describe('Visual Regression Tests', () => {
   it('should capture expanded About section', () => {
     cy.contains('About').click();
     cy.contains('Expand All').click();
-    cy.wait(500); // Wait for animations
+    // Let accordion transitions finish before capturing.
+    cy.wait(500);
     cy.screenshot('about-expanded');
   });
 
   it('should capture expanded Projects section', () => {
     cy.contains('Projects').click();
     cy.contains('Expand All').click();
-    cy.wait(500); // Wait for animations
+    // Let accordion transitions finish before capturing.
+    cy.wait(500);
     cy.screenshot('projects-expanded');
   });
 
   it('should capture dark mode visual snapshot', () => {
-    // Click the dark mode button (may be labeled differently)
     cy.get('mat-toolbar button').contains(/Mode/).click();
-    cy.wait(300); // Wait for theme transition
+    // Let the theme transition finish before capturing.
+    cy.wait(300);
     cy.screenshot('dark-mode');
   });
 

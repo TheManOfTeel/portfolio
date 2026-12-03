@@ -199,8 +199,13 @@ export class AboutComponent {
     )
   ];
 
+  /**
+   * Calculates years of experience using July 2019 as the professional start date.
+   *
+   * @returns The difference between the current year and the start year.
+   */
   getYearsOfExperience(): number {
-    const startDate = new Date(2019, 6, 3); // Starting date of professional experience
+    const startDate = new Date(2019, 6, 3);
     return Math.floor((new Date().getFullYear() - startDate.getFullYear()));
   }
 }

@@ -72,9 +72,7 @@ describe('StateService', () => {
 
   describe('toggleDarkTheme()', () => {
     beforeEach(() => {
-      // Reset body classes
       document.body.classList.remove('dark-theme');
-      // Reset isDarkMode to false
       service.isDarkMode.set(false);
     });
 

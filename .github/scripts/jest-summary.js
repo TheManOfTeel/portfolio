@@ -1,7 +1,6 @@
 const fs = require('fs');
 const path = require('path');
 
-// Resolve paths relative to workspace root
 const xmlPath = path.resolve('test-results/test-results.xml');
 const coverageJsonPath = path.resolve('coverage/portfolio/coverage-summary.json');
 
@@ -10,7 +9,6 @@ if (!fs.existsSync(xmlPath)) {
   process.exit(0);
 }
 
-// Debug: Log available files
 if (process.env.DEBUG_JEST_SUMMARY) {
   console.error('Available files:');
   console.error('- XML exists:', fs.existsSync(xmlPath));
@@ -19,13 +17,19 @@ if (process.env.DEBUG_JEST_SUMMARY) {
 
 const xml = fs.readFileSync(xmlPath, 'utf8');
 
-// Parse testsuite attributes (works for both JUnit and Jest XML schemas)
+// JUnit and Jest both emit testsuite elements with these summary attributes.
 const suiteMatch = xml.match(/<testsuite[^>]+>/);
 if (!suiteMatch) {
   console.log('## ⚠️ Jest Test Results\n\nCould not parse test results XML.');
   process.exit(0);
 }
 
+/**
+ * Reads a testsuite attribute, using zero when the attribute is missing.
+ *
+ * @param {string} name The XML attribute name.
+ * @returns {string} The attribute value or zero.
+ */
 const attr = (name) => {
   const m = suiteMatch[0].match(new RegExp(`${name}="([^"]+)"`));
   return m ? m[1] : '0';
@@ -41,29 +45,24 @@ const hasFailures = failures + errors > 0;
 const icon     = hasFailures ? '❌' : '✅';
 const status   = hasFailures ? 'Failing' : 'Passing';
 
-// Parse individual test cases for details
 const testcasePattern = /<testcase[^>]+name="([^"]+)"[^>]*>[\s\S]*?(?:<(?:failure|error)[^>]*>([\s\S]*?)<\/(?:failure|error)>)?[\s\S]*?<\/testcase>/g;
 const testCases = [...xml.matchAll(testcasePattern)];
 
-// Separate passed and failed tests
-const failedTests = testCases.filter(tc => tc[2]); // Has failure content
-const passedTests = testCases.filter(tc => !tc[2]); // No failure
+const failedTests = testCases.filter(tc => tc[2]); // Capture group 2 contains the failure message.
+const passedTests = testCases.filter(tc => !tc[2]); // Passing tests have no failure message.
 
 let summary = `## Jest Results\n\n`;
 
-// Results table
 summary += `### Unit Test Results\n\n`;
 summary += `| **Result** | **Passed** ✅ | **Failed** ❌ | **Errors** 💥 | **Skipped** ↩️ | **Duration** 🕗 |\n`;
 summary += `|---|---|---|---|---|---|\n`;
 summary += `| ${status} ${icon} | ${passed} | ${failures} | ${errors} | ${skipped} | ${time}s |\n\n`;
 
-// Pass rate percentage
 if (tests > 0) {
   const passPercent = ((passed / tests) * 100).toFixed(1);
   summary += `**Pass Rate:** ${passPercent}%\n\n`;
 }
 
-// Failure details if any
 if (failedTests.length > 0) {
   summary += `### ❌ Failed Tests (${failedTests.length})\n\n`;
   for (const [, name, message] of failedTests) {
@@ -76,7 +75,6 @@ if (failedTests.length > 0) {
   }
 }
 
-// Passed tests dropdown if all passed
 if (passed > 0 && passed <= 20) {
   summary += `### ✅ Test Summary\n\n`;
   for (const [, name] of passedTests.slice(0, 20)) {
@@ -87,7 +85,6 @@ if (passed > 0 && passed <= 20) {
   }
 }
 
-// Code Coverage Section
 try {
   if (fs.existsSync(coverageJsonPath)) {
     const coverageData = JSON.parse(fs.readFileSync(coverageJsonPath, 'utf8'));
@@ -99,7 +96,6 @@ try {
       summary += `|---|---|---|---|\n`;
       summary += `| ${total.statements.pct}% | ${total.branches.pct}% | ${total.functions.pct}% | ${total.lines.pct}% |\n\n`;
 
-      // Visual indicator for coverage
       const avgCoverage = (total.statements.pct + total.branches.pct + total.functions.pct + total.lines.pct) / 4;
       if (avgCoverage >= 80) {
         summary += `✅ **Overall Coverage:** ${avgCoverage.toFixed(1)}% (Excellent)\n`;
@@ -120,7 +116,6 @@ try {
   if (process.env.DEBUG_JEST_SUMMARY) {
     console.error('Error reading coverage file:', err.message);
   }
-  // Coverage file doesn't exist yet, which is fine
 }
 
 process.stdout.write(summary);

@@ -43,31 +43,25 @@ describe('Portfolio Application E2E Tests', () => {
     });
 
     it('should maintain tab state on page refresh', () => {
-      // Switch to Projects tab
       cy.contains('Projects').click();
       cy.get('h1, h2, h3').contains('Projects').should('be.visible');
 
-      // Refresh page
       cy.reload();
 
-      // Should still show main content
       cy.get('main').should('be.visible');
     });
   });
 
   describe('Dark Mode Functionality', () => {
     it('should toggle dark mode correctly', () => {
-      // Check initial state
       cy.get('body').then(($body) => {
         const hasDarkTheme = $body.hasClass('dark-theme');
 
         if (hasDarkTheme) {
-          // Currently in dark mode
           cy.get('button').contains('Light Mode').click();
           cy.get('body').should('not.have.class', 'dark-theme');
           cy.get('button').contains('Dark Mode').should('be.visible');
         } else {
-          // Currently in light mode
           cy.get('button').contains('Dark Mode').click();
           cy.get('body').should('have.class', 'dark-theme');
           cy.get('button').contains('Light Mode').should('be.visible');
@@ -76,24 +70,18 @@ describe('Portfolio Application E2E Tests', () => {
     });
 
     it('should apply dark mode styling to images', () => {
-      // Toggle dark mode
       cy.get('mat-toolbar button').contains(/Mode/).click();
       cy.wait(300); // Wait for theme transition
-      // After toggle, images should still be visible
       cy.get('img').should('have.length.greaterThan', 0);
     });
 
     it('should persist dark mode preference', () => {
-      // Toggle dark mode
       cy.get('mat-toolbar button').contains(/Mode/).click();
       cy.wait(300);
-      // Verify theme toggled
       cy.get('body').should('exist');
 
-      // Refresh page
       cy.reload();
 
-      // App should still be functional
       cy.get('mat-toolbar').should('be.visible');
     });
   });
@@ -113,14 +101,11 @@ describe('Portfolio Application E2E Tests', () => {
     });
 
     it('should expand and collapse accordion panels', () => {
-      // Test expand all
       cy.contains('Expand All').click();
       cy.contains('C#').should('be.visible');
       cy.contains('years of experience').should('be.visible');
 
-      // Test collapse all
       cy.contains('Collapse All').click();
-      // Summary should remain expanded, others collapsed
       cy.contains('Senior-level Full-Stack & Backend Software Engineer').should('be.visible');
     });
 
@@ -164,7 +149,6 @@ describe('Portfolio Application E2E Tests', () => {
       cy.contains('EHS Insight').should('be.visible');
 
       cy.contains('Collapse All').click();
-      // First panel should remain expanded
       cy.contains('Rhyme').should('be.visible');
     });
 
@@ -175,7 +159,6 @@ describe('Portfolio Application E2E Tests', () => {
 
     it('should have working repository links', () => {
       cy.contains('Expand All').click();
-      // Check that repository links exist
       cy.get('a[href*="github"]').should('have.length.greaterThan', 0);
     });
 
@@ -211,10 +194,8 @@ describe('Portfolio Application E2E Tests', () => {
     it('should work on mobile viewport', () => {
       cy.viewport('iphone-6');
 
-      // Should show mobile-specific buttons
       cy.get('button mat-icon').should('exist');
 
-      // Navigation should still work
       cy.contains('Projects').click();
       cy.get('app-projects').should('be.visible');
     });
@@ -222,7 +203,6 @@ describe('Portfolio Application E2E Tests', () => {
     it('should work on tablet viewport', () => {
       cy.viewport('ipad-2');
 
-      // Should show appropriate button layout
       cy.get('button').should('exist');
       cy.contains('About').should('be.visible');
       cy.contains('Projects').should('be.visible');
@@ -231,7 +211,6 @@ describe('Portfolio Application E2E Tests', () => {
     it('should work on desktop viewport', () => {
       cy.viewport('macbook-15');
 
-      // Should show full button text
       cy.contains('Download Resume').should('be.visible');
       cy.contains(/Mode/).should('be.visible');
     });
@@ -252,7 +231,6 @@ describe('Portfolio Application E2E Tests', () => {
 
     it('should support keyboard navigation', () => {
       cy.get('button').first().focus();
-      // Verify focus works
       cy.get('button:focus').should('exist');
     });
   });

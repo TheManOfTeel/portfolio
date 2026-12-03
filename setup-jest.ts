@@ -6,7 +6,6 @@ import {
   platformBrowserTesting,
 } from '@angular/platform-browser/testing';
 
-// Initialize Angular test environment
 getTestBed().initTestEnvironment(
   BrowserTestingModule,
   platformBrowserTesting(),

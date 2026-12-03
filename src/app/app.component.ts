@@ -10,14 +10,16 @@ import { StateService } from './services/state/state.service';
   selector: 'app-root',
   templateUrl: './app.component.html',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, MatToolbarModule, MatIconModule, MatButtonModule],
-  styleUrl: './app.component.css'
+  imports: [CommonModule, RouterOutlet, MatToolbarModule, MatIconModule, MatButtonModule]
 })
 export class AppComponent {
   title = 'portfolio';
 
   constructor(public stateService: StateService) {}
 
+  /**
+   * Initializes responsive state and applies the system color-scheme preference.
+   */
   ngOnInit(): void {
     this.stateService.isMobile();
     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");

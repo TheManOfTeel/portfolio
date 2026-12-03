@@ -27,9 +27,7 @@ describe('Footer Component Tests', () => {
   });
 
   it('should apply dark mode styling to footer images', () => {
-    // Find and click dark mode button - it may be in toolbar
     cy.get('mat-toolbar button').contains(/Mode/).click();
-    // After toggling dark mode, footer should still be visible
     cy.get('.footer-bar').should('be.visible');
     cy.get('.footer-bar img.footer-icon').should('have.length.greaterThan', 0);
   });
@@ -40,7 +38,6 @@ describe('Footer Component Tests', () => {
   });
 
   it('should be positioned at the bottom of the page', () => {
-    // Scroll to the footer
     cy.get('.footer-bar').scrollIntoView();
     cy.get('.footer-bar').should('be.visible');
   });

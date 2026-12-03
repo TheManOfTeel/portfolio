@@ -1,9 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * GitHub Actions Jest Summary Test Runner
- * This demonstrates what the jest-summary.js output looks like
- * Useful for previewing the summary format before running in CI
+ * Previews the GitHub Actions Jest summary format.
  */
 
 const fs = require('fs');
@@ -12,7 +10,6 @@ const path = require('path');
 console.log('\n📊 JEST GITHUB ACTIONS SUMMARY - EXAMPLE OUTPUT\n');
 console.log('='.repeat(70));
 
-// Check if test results exist
 const xmlPath = path.resolve('test-results/test-results.xml');
 
 if (!fs.existsSync(xmlPath)) {
@@ -101,7 +98,6 @@ Expected 5 project cards but got 3
 } else {
   console.log('\n✅ Test results found! Running summary generator...\n');
 
-  // Run the actual jest-summary.js script
   const summary = require('./jest-summary.js');
 }
 

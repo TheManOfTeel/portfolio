@@ -1,9 +1,9 @@
 <div class="toolbar">
   <mat-toolbar>
-    <img src="assets/images/web-dev.png" [ngClass]="stateService.isDarkMode() ? 'dark-img' : ''" style="max-width: 40%; max-height: 40%;">
+    <img src="assets/images/web-dev.png" [ngClass]="stateService.isDarkMode() ? 'dark-img' : ''" class="toolbar-image">
     <h1><strong>&nbsp;Danny Teel</strong></h1>
     @if (stateService.isMobilePortrait()) {
-      <button mat-icon-button color="primary" type="button" style="margin-left: auto;" (click)="stateService.toggleDarkTheme()">
+      <button mat-icon-button color="primary" type="button" class="push-right" (click)="stateService.toggleDarkTheme()">
         <mat-icon class="material-symbols-rounded">{{ stateService.isDarkMode() ? 'wb_sunny' : 'nights_stay' }}</mat-icon>
       </button>
       <div class="divider"></div>
@@ -11,7 +11,7 @@
         <mat-icon class="material-symbols-rounded">download</mat-icon>
       </button>
     } @else {
-      <div style="margin-left: auto;">
+      <div class="push-right">
         <button mat-stroked-button color="primary" type="button" (click)="stateService.toggleDarkTheme()">
           <mat-icon class="material-symbols-rounded">{{ stateService.isDarkMode() ? 'wb_sunny' : 'nights_stay' }}</mat-icon>
           {{stateService.isDarkMode() ? 'Light' : 'Dark'}} Mode
@@ -24,7 +24,7 @@
       </div>
     }
   </mat-toolbar>
-  <mat-tab-group>
+  <mat-tab-group [selectedIndex]="selectedTabIndex" (selectedIndexChange)="selectedTabIndex = $event">
     <mat-tab>
       <ng-template mat-tab-label>
         <mat-icon class="material-symbols-rounded">info</mat-icon>
@@ -39,7 +39,11 @@
         <div class="divider"></div>
         Projects
       </ng-template>
-      <app-projects></app-projects>
+      <ng-template matTabContent>
+        @defer (when selectedTabIndex === 1) {
+          <app-projects></app-projects>
+        }
+      </ng-template>
     </mat-tab>
   </mat-tab-group>
 </div>

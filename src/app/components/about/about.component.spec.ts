@@ -169,7 +169,6 @@ describe('AboutComponent', () => {
       );
       expect(experiencePanel).toBeTruthy();
 
-      // Check if company names are rendered
       const companyElements = experiencePanel?.querySelectorAll('p strong');
       expect(companyElements?.length).toBeGreaterThan(0);
     });

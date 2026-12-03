@@ -24,8 +24,13 @@ import { ProjectsComponent } from '../projects/projects.component';
   styleUrl: './toolbar.component.css'
 })
 export class ToolbarComponent {
+  selectedTabIndex = 0;
+
   constructor(public stateService: StateService) {}
 
+  /**
+   * Opens the resume PDF in a new tab.
+   */
   downloadResume(): void {
     window.open('assets/cv/Resume.pdf', '_blank');
   }
