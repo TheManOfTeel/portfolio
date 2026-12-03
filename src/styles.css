@@ -180,7 +180,8 @@ h1, h2, h3, h4, h5, h6, p {
 }
 
 .cdk-overlay-pane.image-viewer-dialog .image-viewer-content {
-  padding: 16px;
+  --image-viewer-gutter: 16px;
+  padding: var(--image-viewer-gutter);
 }
 
 .image-viewer-dialog .mat-mdc-dialog-surface {
