@@ -13,11 +13,6 @@
 
 /* Responsive helpers */
 @media (max-width: 600px) {
-  .main-div {
-    width: 100%;
-    padding-inline: 0;
-  }
-
   .footer-toolbar, .footer-bar {
     min-height: 48px;
     padding: 0 4px;
@@ -81,12 +76,24 @@ body.dark-theme {
 
 /* Main content width and centering */
 .main-div {
-  width: 85%;
+  width: min(85%, 1100px);
   margin-left: auto;
   margin-right: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+.main-div > .container {
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .main-div {
+    width: 100%;
+    padding-inline: 16px;
+    box-sizing: border-box;
+  }
 }
 
 /* Layout and scaling classes */
@@ -155,6 +162,11 @@ h1, h2, h3, h4, h5, h6, p {
   text-align: center;
 }
 
+.header p {
+  max-width: 72ch;
+  margin-inline: auto;
+}
+
 .dark-img {
   filter: invert(100%) sepia(0%) saturate(0%) hue-rotate(0) brightness(100%) contrast(100%);
 }
@@ -174,8 +186,18 @@ h1, h2, h3, h4, h5, h6, p {
   display: inline-block;
 }
 
+.cdk-overlay-pane.image-viewer-dialog .image-viewer-content {
+  padding: 8px;
+}
+
 .intro-image {
   max-height: 180px;
+}
+
+@media (max-width: 600px) {
+  .intro-image {
+    max-height: 140px;
+  }
 }
 
 .accordion-content {
@@ -221,7 +243,7 @@ h1, h2, h3, h4, h5, h6, p {
 
   .image-viewer-dialog .image-viewer-content img {
     max-width: calc(100vw - 16px) !important;
-    max-height: calc(var(--vh, 1vh) * 100 - 7rem) !important;
+    max-height: calc(var(--vh, 1vh) * 100 - 5.5rem) !important;
   }
 }
 
