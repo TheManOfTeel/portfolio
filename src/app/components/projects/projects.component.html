@@ -3,7 +3,7 @@
     <div class="header">
       <h2>Notable Projects</h2>
       <div class="image-container">
-      <img src="assets/images/cross-platform.png" [ngClass]="stateService.isDarkMode() ? 'dark-img' : ''" style="max-height:180px;">
+      <img src="assets/images/cross-platform.png" [ngClass]="stateService.isDarkMode() ? 'dark-img' : ''" class="intro-image">
       </div>
       <p>Below are notable projects that I have worked on. Enterprise applications are labeled as such and were worked on professionally as an employee of the relevant company.</p>
     </div>
@@ -11,7 +11,7 @@
       <div class="mat-expansion-panel-header">
         <h3>Projects</h3>
         @if (stateService.isMobilePortrait()) {
-          <button mat-icon-button color="primary" type="button" style="margin-left: auto;" (click)="accordion.openAll()">
+          <button mat-icon-button color="primary" type="button" class="push-right" (click)="accordion.openAll()">
             <mat-icon class="material-symbols-rounded">expand_more</mat-icon>
           </button>
           <div class="divider"></div>
@@ -19,7 +19,7 @@
             <mat-icon class="material-symbols-rounded">expand_less</mat-icon>
           </button>
         } @else {
-          <div style="margin-left: auto;">
+          <div class="push-right">
             <button mat-raised-button color="primary" type="button" (click)="accordion.openAll()">Expand All </button>
             <div class="divider"></div>
             <button mat-raised-button color="primary" type="button" (click)="accordion.closeAll()">Collapse All </button>
@@ -42,14 +42,14 @@
             @if (project.image != undefined) {
               <div class="image-container">
                 <button class="project-image-button" type="button" [attr.aria-label]="'View ' + project.title + ' image'"
-                  (click)="openImageViewer(project.image, project.title)">
-                  <img [src]="project.image" [ngStyle]="project.imageStyle" [alt]="project.title" />
+                  [ngStyle]="project.imageStyle" (click)="openImageViewer(project.image, project.title)">
+                  <img [src]="project.image" [ngStyle]="project.imageStyle" [alt]="project.title" class="project-image" />
                 </button>
               </div>
             }
             @if (project.repository != undefined) {
-              <div>
-                <button mat-button color="primary" type="button" style="margin-left: auto;" (click)="openRepository(project.repository)">
+              <div class="repository-actions">
+                <button mat-button color="primary" type="button" (click)="openRepository(project.repository)">
                   <mat-icon class="material-symbols-rounded">open_in_new</mat-icon>
                   Check it out!
                 </button>

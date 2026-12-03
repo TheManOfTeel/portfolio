@@ -125,12 +125,16 @@ describe('ToolbarComponent', () => {
       expect(aboutComponent).toBeTruthy();
     });
 
-    it('should render ProjectsComponent in second tab', () => {
+    it('should defer ProjectsComponent until its tab is selected', async () => {
       const compiled = fixture.nativeElement as HTMLElement;
+
+      expect(compiled.querySelector('app-projects')).toBeFalsy();
 
       const tabLabelButtons = compiled.querySelectorAll<HTMLElement>('.mat-mdc-tab');
       tabLabelButtons[1].click();
 
+      fixture.detectChanges();
+      await fixture.whenStable();
       fixture.detectChanges();
 
       const projectsComponent = compiled.querySelector('app-projects');

@@ -10,8 +10,7 @@ import { StateService } from './services/state/state.service';
   selector: 'app-root',
   templateUrl: './app.component.html',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, MatToolbarModule, MatIconModule, MatButtonModule],
-  styleUrl: './app.component.css'
+  imports: [CommonModule, RouterOutlet, MatToolbarModule, MatIconModule, MatButtonModule]
 })
 export class AppComponent {
   title = 'portfolio';

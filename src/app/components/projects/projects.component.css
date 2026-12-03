@@ -1,40 +1,51 @@
-@import '../../../styles.css';
-
 /* Center all images in the projects component */
 .image-container {
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
 }
 
 .project-image-button {
-	padding: 0;
-	border: 0;
-	background: none;
-	cursor: zoom-in;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
 }
 
 .project-image-button:focus-visible {
-	outline: 2px solid currentColor;
-	outline-offset: 4px;
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }
 
 .image-viewer-header {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-inline: 24px;
 }
 
 .image-viewer-header h2 {
-	margin: 0;
-	font-family: 'Inconsolata', monospace;
+  margin: 0;
+  font-family: var(--font-family-base);
 }
 
 .image-viewer-content img {
-	display: block;
-	max-width: 90vw;
-	max-height: 55vh;
-	object-fit: contain;
+  display: block;
+  max-width: 90vw;
+  max-height: min(57vh, 800px);
+  object-fit: contain;
+}
+
+.project-image {
+  display: block;
+  max-width: 100%;
+  max-height: min(70vh, 400px);
+  object-fit: contain;
+}
+
+.repository-actions {
+  display: flex;
+  justify-content: flex-end;
 }

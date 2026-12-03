@@ -24,6 +24,8 @@ import { ProjectsComponent } from '../projects/projects.component';
   styleUrl: './toolbar.component.css'
 })
 export class ToolbarComponent {
+  selectedTabIndex = 0;
+
   constructor(public stateService: StateService) {}
 
   downloadResume(): void {

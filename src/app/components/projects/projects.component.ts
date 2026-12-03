@@ -20,8 +20,6 @@ export class ProjectsComponent {
 
   constructor(public stateService: StateService, private dialog: MatDialog) {}
 
-  private readonly imgDefaultStyle = { 'max-width': '100%', 'max-height': 'min(70vh, 400px)', 'display': 'block', 'object-fit': 'contain' };
-
   public projects: Project[] = [
     new Project(
       'RSS Discord Bot',
@@ -50,7 +48,7 @@ export class ProjectsComponent {
       50 provider organizations and recovering ~1,400 stalled cases through event replay.`,
       `Enterprise application developed while at Rhyme.`,
       'assets/images/rhyme.png',
-      this.imgDefaultStyle,
+      undefined,
       undefined
     ),
     new Project(
@@ -74,7 +72,7 @@ export class ProjectsComponent {
       reduction in total data processing time and database round-trips.`,
       `Enterprise application developed while at StarTex Software.`,
       'assets/images/ehs-insight.png',
-      this.imgDefaultStyle,
+      undefined,
       undefined
     ),
     new Project(
@@ -98,7 +96,7 @@ export class ProjectsComponent {
       thread pool utilization, driving a 35% overall increase in system ingestion throughput.`,
       'Enterprise application developed while at Relativity.',
       'assets/images/review-center.png',
-      this.imgDefaultStyle,
+      undefined,
       undefined
     ),
     new Project(
@@ -125,7 +123,7 @@ export class ProjectsComponent {
       authorized external applications to access and integrate with the generated licensing data.`,
       'Enterprise application developed while at Kunz, Leigh & Associates.',
       'assets/images/mdard.png',
-      { 'max-width':'15%', 'max-height':'15%' },
+      undefined,
       undefined
     ),
     new Project(
@@ -137,7 +135,7 @@ export class ProjectsComponent {
       in TypeScript using the Angular framework, and a SQL database.`,
       'Enterprise application developed while at Kunz, Leigh & Associates.',
       'assets/images/msp.png',
-      { 'max-width':'20%', 'max-height':'20%' },
+      { 'max-width': 'min(100%, 250px)' },
       undefined
     ),
     new Project(
@@ -155,7 +153,7 @@ export class ProjectsComponent {
       data storage.`,
       'Enterprise application developed while at Kunz, Leigh & Associates.',
       'assets/images/mdard.png',
-      { 'max-width':'15%', 'max-height':'15%' },
+      undefined,
       undefined
     ),
     new Project(
@@ -218,7 +216,8 @@ export class ProjectsComponent {
       ariaLabel: `View ${title} image`,
       width: 'fit-content',
       maxWidth: '95vw',
-      maxHeight: '95vh'
+      maxHeight: '95vh',
+      panelClass: 'image-viewer-dialog'
     });
   }
 
