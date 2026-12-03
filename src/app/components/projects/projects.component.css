@@ -26,8 +26,15 @@
 }
 
 .image-viewer-header h2 {
+  flex: 1 1 auto;
+  min-width: 0;
   margin: 0;
   font-family: var(--font-family-base);
+  overflow-wrap: anywhere;
+}
+
+.image-viewer-header button {
+  flex: 0 0 auto;
 }
 
 .image-viewer-content {

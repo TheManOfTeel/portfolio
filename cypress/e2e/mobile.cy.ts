@@ -135,6 +135,29 @@ describe('Mobile Responsiveness Tests', () => {
     });
   });
 
+  it('should keep the image viewer close button visible with a long title', () => {
+    cy.viewport(320, 568);
+    cy.contains('Projects').click();
+    cy.get('mat-expansion-panel-header').contains('Michigan State Police CAP').click();
+    cy.get('button[aria-label="View Michigan State Police CAP image"]').click();
+
+    cy.get('.image-viewer-header').within(() => {
+      cy.get('h2').should('be.visible');
+      cy.get('button[aria-label="Close image viewer"]').should('be.visible');
+    });
+
+    cy.window().then((win) => {
+      cy.get('.image-viewer-header').should(($header) => {
+        const heading = $header.find('h2')[0].getBoundingClientRect();
+        const closeButton = $header.find('button[aria-label="Close image viewer"]')[0].getBoundingClientRect();
+
+        expect(heading.right).to.be.at.most(closeButton.left);
+        expect(closeButton.right).to.be.at.most(win.document.documentElement.clientWidth);
+        expect(closeButton.bottom).to.be.at.most(win.visualViewport?.height ?? win.document.documentElement.clientHeight);
+      });
+    });
+  });
+
   describe('Touch and Gesture Support', () => {
     beforeEach(() => {
       cy.viewport('iphone-6');
