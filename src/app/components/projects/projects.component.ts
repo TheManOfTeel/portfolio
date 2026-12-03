@@ -1,21 +1,24 @@
-import { Component } from '@angular/core';
+import { Component, TemplateRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatExpansionModule } from '@angular/material/expansion';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { StateService } from '../../services/state/state.service';
 import { Project } from '../../models/project';
 
 @Component({
   selector: 'app-projects',
   standalone: true,
-  imports: [CommonModule, MatCardModule, MatButtonModule, MatIconModule, MatExpansionModule],
+  imports: [CommonModule, MatCardModule, MatButtonModule, MatIconModule, MatExpansionModule, MatDialogModule],
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.css'
 })
 export class ProjectsComponent {
-  constructor(public stateService: StateService) {}
+  @ViewChild('imageViewer') private imageViewer!: TemplateRef<{ $implicit: { src: string; title: string } }>;
+
+  constructor(public stateService: StateService, private dialog: MatDialog) {}
 
   private readonly imgDefaultStyle = { 'max-width': '100%', 'max-height': 'min(70vh, 400px)', 'display': 'block', 'object-fit': 'contain' };
 
@@ -207,6 +210,16 @@ export class ProjectsComponent {
   openRepository(repo: string): void {
     const url = `https://github.com/TheManOfTeel/${repo}`;
     window.open(url, '_blank');
+  }
+
+  openImageViewer(src: string, title: string): void {
+    this.dialog.open(this.imageViewer, {
+      data: { src, title },
+      ariaLabel: `View ${title} image`,
+      width: 'fit-content',
+      maxWidth: '95vw',
+      maxHeight: '95vh'
+    });
   }
 
   isCurrentlyActive(project: Project): boolean {

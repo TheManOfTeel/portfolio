@@ -7,3 +7,34 @@
 	align-items: center;
 	width: 100%;
 }
+
+.project-image-button {
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: zoom-in;
+}
+
+.project-image-button:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 4px;
+}
+
+.image-viewer-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.image-viewer-header h2 {
+	margin: 0;
+	font-family: 'Inconsolata', monospace;
+}
+
+.image-viewer-content img {
+	display: block;
+	max-width: 90vw;
+	max-height: 55vh;
+	object-fit: contain;
+}

@@ -223,6 +223,21 @@ describe('ProjectsComponent', () => {
       expect(checkItOutButtons.length).toBeGreaterThan(0);
     });
 
+    it('should open project images in a media viewer', () => {
+      const compiled = fixture.nativeElement as HTMLElement;
+      const imageButton = compiled.querySelector('.project-image-button') as HTMLButtonElement;
+
+      imageButton.click();
+      fixture.detectChanges();
+
+      const viewerImage = document.body.querySelector('.image-viewer-content img') as HTMLImageElement;
+      expect(viewerImage).toBeTruthy();
+      expect(viewerImage.alt).toBe('Rhyme');
+      expect(viewerImage.getAttribute('src')).toBe('assets/images/rhyme.png');
+      expect(document.body.querySelector('.image-viewer-header button')?.getAttribute('aria-label'))
+        .toBe('Close image viewer');
+    });
+
     it('should apply dark-img class to header image when in dark mode', () => {
       stateService.isDarkMode.set(true);
       fixture.detectChanges();

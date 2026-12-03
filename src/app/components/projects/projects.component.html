@@ -41,7 +41,10 @@
             <p>{{ project.subtext }}</p>
             @if (project.image != undefined) {
               <div class="image-container">
-                <img [src]="project.image" [ngStyle]="project.imageStyle" alt="Project Image" />
+                <button class="project-image-button" type="button" [attr.aria-label]="'View ' + project.title + ' image'"
+                  (click)="openImageViewer(project.image, project.title)">
+                  <img [src]="project.image" [ngStyle]="project.imageStyle" [alt]="project.title" />
+                </button>
               </div>
             }
             @if (project.repository != undefined) {
@@ -58,3 +61,15 @@
     </mat-card>
   </div>
 </div>
+
+<ng-template #imageViewer let-data>
+  <div class="image-viewer-header">
+    <h2 mat-dialog-title> {{ data.title }}</h2>
+    <button mat-icon-button mat-dialog-close type="button" aria-label="Close image viewer">
+      <mat-icon class="material-symbols-rounded">close</mat-icon>
+    </button>
+  </div>
+  <mat-dialog-content class="image-viewer-content">
+    <img [src]="data.src" [alt]="data.title" />
+  </mat-dialog-content>
+</ng-template>
