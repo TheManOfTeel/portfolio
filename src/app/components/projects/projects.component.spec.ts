@@ -7,6 +7,7 @@ import { MatExpansionModule } from '@angular/material/expansion';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatDialog } from '@angular/material/dialog';
 import { StateService } from '../../services/state/state.service';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { Project } from '../../models/project';
@@ -248,6 +249,17 @@ describe('ProjectsComponent', () => {
       expect(zoomButton.getAttribute('aria-label')).toBe('Zoom out of Rhyme');
       expect(document.body.querySelector('.image-viewer-content')?.classList)
         .toContain('image-viewer-content-zoomed');
+    });
+
+    it('should close the image viewer when the component is destroyed', () => {
+      const dialog = TestBed.inject(MatDialog);
+      component.openImageViewer('assets/images/rhyme.png', 'Rhyme');
+      const dialogRef = dialog.openDialogs[0];
+      const closeSpy = jest.spyOn(dialogRef, 'close');
+
+      fixture.destroy();
+
+      expect(closeSpy).toHaveBeenCalled();
     });
 
     it('should apply dark-img class to header image when in dark mode', () => {
