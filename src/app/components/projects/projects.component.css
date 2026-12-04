@@ -41,22 +41,48 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
+  width: auto;
   min-width: 0;
   max-width: 100%;
-  height: auto;
-  max-height: none;
+  height: min(calc(var(--vh, 1vh) * 65), 850px);
+  max-height: min(calc(var(--vh, 1vh) * 65), 850px);
   box-sizing: border-box;
   overflow: hidden;
 }
 
+.image-viewer-content-zoomed {
+  align-items: flex-start;
+  justify-content: flex-start;
+  overflow: auto;
+}
+
 .image-viewer-content img {
   display: block;
+  flex: 0 0 auto;
   width: 100%;
   height: auto;
-  max-height: min(78vh, 850px);
+  max-width: 100%;
+  max-height: calc(min(calc(var(--vh, 1vh) * 65), 850px) - 32px);
   margin-bottom: var(--image-viewer-gutter, 16px);
   object-fit: contain;
+}
+
+.image-viewer-content-zoomed img {
+  width: 200%;
+  max-width: none;
+  max-height: none;
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .image-viewer-content,
+  .image-viewer-content-zoomed {
+    height: min(75vw, 400px);
+    max-height: min(75vw, 400px);
+  }
+
+  .image-viewer-content:not(.image-viewer-content-zoomed) img {
+    max-height: calc(min(75vw, 400px) - 32px);
+  }
 }
 
 .project-image {

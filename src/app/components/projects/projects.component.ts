@@ -1,12 +1,18 @@
-import { Component, TemplateRef, ViewChild } from '@angular/core';
+import { Component, OnDestroy, TemplateRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatExpansionModule } from '@angular/material/expansion';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { StateService } from '../../services/state/state.service';
 import { Project } from '../../models/project';
+
+interface ImageViewerData {
+  src: string;
+  title: string;
+  zoomed: boolean;
+}
 
 @Component({
   selector: 'app-projects',
@@ -15,10 +21,15 @@ import { Project } from '../../models/project';
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.css'
 })
-export class ProjectsComponent {
-  @ViewChild('imageViewer') private imageViewer!: TemplateRef<{ $implicit: { src: string; title: string } }>;
+export class ProjectsComponent implements OnDestroy {
+  @ViewChild('imageViewer') private imageViewer!: TemplateRef<{ $implicit: ImageViewerData }>;
+  private imageViewerRef?: MatDialogRef<{ $implicit: ImageViewerData }>;
 
   constructor(public stateService: StateService, private dialog: MatDialog) {}
+
+  ngOnDestroy(): void {
+    this.imageViewerRef?.close();
+  }
 
   public projects: Project[] = [
     new Project(
@@ -222,14 +233,33 @@ export class ProjectsComponent {
    * @param title The image title displayed in the viewer.
    */
   openImageViewer(src: string, title: string): void {
-    this.dialog.open(this.imageViewer, {
-      data: { src, title },
+    if (this.imageViewerRef) {
+      return;
+    }
+
+    const dialogRef = this.dialog.open(this.imageViewer, {
+      data: { src, title, zoomed: false },
       ariaLabel: `View ${title} image`,
       width: 'min(90vw, 1100px)',
       maxWidth: '95vw',
       maxHeight: '95vh',
       panelClass: 'image-viewer-dialog'
     });
+    this.imageViewerRef = dialogRef;
+    dialogRef.afterClosed().subscribe(() => {
+      if (this.imageViewerRef === dialogRef) {
+        this.imageViewerRef = undefined;
+      }
+    });
+  }
+
+  /**
+   * Toggles the image between its fitted and zoomed view.
+   *
+   * @param data The current image viewer data.
+   */
+  toggleImageZoom(data: ImageViewerData): void {
+    data.zoomed = !data.zoomed;
   }
 
   /**

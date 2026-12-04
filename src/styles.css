@@ -216,8 +216,8 @@ h1, h2, h3, h4, h5, h6, p {
     max-height: calc(100vh - 1rem) !important;
   }
 
-  .image-viewer-dialog .image-viewer-content img {
-    max-height: calc(100vh - 5.5rem) !important;
+  .image-viewer-dialog .image-viewer-content-zoomed img {
+    max-height: none !important;
   }
 }
 
@@ -229,9 +229,10 @@ h1, h2, h3, h4, h5, h6, p {
       max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 1rem) !important;
     }
 
-    .image-viewer-dialog .image-viewer-content img {
-      max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 5.5rem) !important;
+    .image-viewer-dialog .image-viewer-content-zoomed img {
+      max-height: none !important;
     }
+
   }
 }
 
