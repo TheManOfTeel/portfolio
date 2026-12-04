@@ -185,8 +185,12 @@ describe('Mobile Responsiveness Tests', () => {
     cy.get('mat-expansion-panel-header').contains('Relativity Review Center').click();
     cy.get('button[aria-label="View Relativity Review Center image"]').click();
 
-    cy.get('.image-viewer-content').should(($content) => {
-      expect($content[0].getBoundingClientRect().height).to.be.closeTo(Math.min(393 * 0.75, 400), 1);
+    cy.window().then((win) => {
+      const availableWidth = win.document.documentElement.clientWidth;
+      cy.get('.image-viewer-content').should(($content) => {
+        expect($content[0].getBoundingClientRect().height)
+          .to.be.closeTo(Math.min(availableWidth * 0.75, 400), 1);
+      });
     });
 
     let fittedWidth = 0;
