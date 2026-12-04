@@ -179,6 +179,57 @@ describe('Mobile Responsiveness Tests', () => {
       .and('have.attr', 'aria-label', 'Zoom in on MDARD LPS');
   });
 
+  it('should keep the viewer size stable when zooming in portrait on a phone', () => {
+    cy.viewport(393, 852);
+    cy.contains('Projects').click();
+    cy.get('mat-expansion-panel-header').contains('Relativity Review Center').click();
+    cy.get('button[aria-label="View Relativity Review Center image"]').click();
+
+    cy.get('.image-viewer-content').should(($content) => {
+      expect($content[0].getBoundingClientRect().height).to.be.closeTo(Math.min(393 * 0.75, 400), 1);
+    });
+
+    let fittedWidth = 0;
+    let fittedHeight = 0;
+    cy.get('.cdk-overlay-pane.image-viewer-dialog').then(($pane) => {
+      const rect = $pane[0].getBoundingClientRect();
+      fittedWidth = rect.width;
+      fittedHeight = rect.height;
+    });
+
+    cy.get('.image-viewer-zoom-toggle').click();
+    cy.get('.cdk-overlay-pane.image-viewer-dialog').should(($pane) => {
+      const rect = $pane[0].getBoundingClientRect();
+      expect(rect.width).to.be.closeTo(fittedWidth, 1);
+      expect(rect.height).to.be.closeTo(fittedHeight, 1);
+    });
+    cy.get('.image-viewer-content').should(($content) => {
+      expect($content[0].scrollWidth).to.be.greaterThan($content[0].clientWidth);
+    });
+  });
+
+  it('should keep the viewer size stable when zooming on desktop', () => {
+    cy.viewport(1280, 900);
+    cy.contains('Projects').click();
+    cy.get('mat-expansion-panel-header').contains('Relativity Review Center').click();
+    cy.get('button[aria-label="View Relativity Review Center image"]').click();
+
+    let fittedWidth = 0;
+    let fittedHeight = 0;
+    cy.get('.cdk-overlay-pane.image-viewer-dialog').then(($pane) => {
+      const rect = $pane[0].getBoundingClientRect();
+      fittedWidth = rect.width;
+      fittedHeight = rect.height;
+    });
+
+    cy.get('.image-viewer-zoom-toggle').click();
+    cy.get('.cdk-overlay-pane.image-viewer-dialog').should(($pane) => {
+      const rect = $pane[0].getBoundingClientRect();
+      expect(rect.width).to.be.closeTo(fittedWidth, 1);
+      expect(rect.height).to.be.closeTo(fittedHeight, 1);
+    });
+  });
+
   it('should clean up the viewer after repeated open and close cycles', () => {
     cy.viewport(1280, 900);
     cy.contains('Projects').click();
