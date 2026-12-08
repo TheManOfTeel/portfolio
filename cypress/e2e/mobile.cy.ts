@@ -133,6 +133,35 @@ describe('Mobile Responsiveness Tests', () => {
         });
       });
     });
+
+    it('should size the image viewer proportionally on tablet portrait and landscape', () => {
+      for (const [width, height] of [[768, 1024], [1024, 768]]) {
+        cy.viewport(width, height);
+        cy.contains('Projects').click();
+        cy.get('mat-expansion-panel-header').contains('MDARD LPS').click();
+        cy.get('button[aria-label="View MDARD LPS image"]').click();
+
+        cy.get('.cdk-overlay-pane.image-viewer-dialog').should(($pane) => {
+          const pane = $pane[0];
+          const paneRect = pane.getBoundingClientRect();
+          const content = pane.querySelector('.image-viewer-content') as HTMLElement;
+          const contentRect = content.getBoundingClientRect();
+          const image = content.querySelector('img') as HTMLImageElement;
+          const imageRect = image.getBoundingClientRect();
+          const expectedContentHeight = Math.min(height * 0.65, width * 0.7, 850);
+          const viewportWidth = pane.ownerDocument.documentElement.clientWidth;
+
+          expect(contentRect.height).to.be.closeTo(expectedContentHeight, expectedContentHeight * 0.03);
+          expect(imageRect.height).to.be.at.most(contentRect.height);
+          expect(paneRect.top).to.be.at.least(0);
+          expect(paneRect.bottom).to.be.at.most(height);
+          expect(paneRect.left + paneRect.width / 2).to.be.closeTo(viewportWidth / 2, 2);
+        });
+
+        cy.get('.image-viewer-header button[aria-label="Close image viewer"]').click();
+        cy.get('mat-expansion-panel-header').contains('MDARD LPS').click();
+      }
+    });
   });
 
   it('should not show horizontal overflow in the image viewer', () => {
