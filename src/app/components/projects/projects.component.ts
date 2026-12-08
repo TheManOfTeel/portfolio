@@ -14,6 +14,11 @@ interface ImageViewerData {
   zoomed: boolean;
 }
 
+const projectLogoImageStyle = {
+  width: 'min(100%, 250px)',
+  aspectRatio: '1 / 1'
+};
+
 @Component({
   selector: 'app-projects',
   standalone: true,
@@ -134,7 +139,7 @@ export class ProjectsComponent implements OnDestroy {
       authorized external applications to access and integrate with the generated licensing data.`,
       'Enterprise application developed while at Kunz, Leigh & Associates.',
       'assets/images/mdard.png',
-      undefined,
+      projectLogoImageStyle,
       undefined
     ),
     new Project(
@@ -146,7 +151,7 @@ export class ProjectsComponent implements OnDestroy {
       in TypeScript using the Angular framework, and a SQL database.`,
       'Enterprise application developed while at Kunz, Leigh & Associates.',
       'assets/images/msp.png',
-      { 'max-width': 'min(100%, 250px)' },
+      projectLogoImageStyle,
       undefined
     ),
     new Project(
@@ -164,7 +169,7 @@ export class ProjectsComponent implements OnDestroy {
       data storage.`,
       'Enterprise application developed while at Kunz, Leigh & Associates.',
       'assets/images/mdard.png',
-      undefined,
+      projectLogoImageStyle,
       undefined
     ),
     new Project(
