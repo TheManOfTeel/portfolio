@@ -206,9 +206,16 @@ h1, h2, h3, h4, h5, h6, p {
 }
 
 @supports (-webkit-touch-callout: none) {
-  .about-accordion .mat-expansion-panel-animations-enabled.mat-expansion-panel .mat-expansion-panel-content-wrapper,
-  .projects-accordion .mat-expansion-panel-animations-enabled.mat-expansion-panel .mat-expansion-panel-content-wrapper {
-    transition-duration: 1ms;
+  .about-accordion .mat-expansion-panel-content-wrapper,
+  .projects-accordion .mat-expansion-panel-content-wrapper {
+    height: 0;
+    overflow: hidden;
+  }
+
+  .about-accordion .mat-expansion-panel.mat-expanded > .mat-expansion-panel-content-wrapper,
+  .projects-accordion .mat-expansion-panel.mat-expanded > .mat-expansion-panel-content-wrapper {
+    height: auto;
+    overflow: visible;
   }
 }
 

@@ -254,6 +254,9 @@ describe('Mobile Responsiveness Tests', () => {
 
       header.click();
       header.should('have.attr', 'aria-expanded', 'false');
+      header.closest('mat-expansion-panel').find('.mat-expansion-panel-content-wrapper').should(($wrapper) => {
+        expect($wrapper[0].getBoundingClientRect().height).to.equal(0);
+      });
     }
 
     cy.get('main').should('be.visible');
