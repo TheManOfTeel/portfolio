@@ -73,7 +73,7 @@ describe('ProjectsComponent', () => {
     });
   });
 
-  it('should render MSP and MDARD accordion images in matching responsive square boxes', () => {
+  it('should render MSP and MDARD accordion images at the same height without cropping', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const titles = ['MDARD LPS', 'Michigan State Police CAP', 'MDARD INTELS'];
 
@@ -86,10 +86,12 @@ describe('ProjectsComponent', () => {
       );
       expect(button).not.toBeNull();
       expect(image).not.toBeNull();
-      expect(button?.style.width).toBe('min(100%, 250px)');
-      expect(button?.style.aspectRatio).toBe('1 / 1');
-      expect(image?.style.width).toBe('min(100%, 250px)');
-      expect(image?.style.aspectRatio).toBe('1 / 1');
+      expect(button?.style.maxHeight).toBe('min(250px, 70vh)');
+      expect(button?.style.width).toBe('auto');
+      expect(button?.style.maxWidth).toBe('100%');
+      expect(image?.style.maxHeight).toBe('min(250px, 70vh)');
+      expect(image?.style.width).toBe('auto');
+      expect(image?.style.maxWidth).toBe('100%');
     }
   });
 

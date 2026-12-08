@@ -15,8 +15,9 @@ interface ImageViewerData {
 }
 
 const projectLogoImageStyle = {
-  width: 'min(100%, 250px)',
-  aspectRatio: '1 / 1'
+  maxHeight: 'min(250px, 70vh)',
+  width: 'auto',
+  maxWidth: '100%'
 };
 
 @Component({
