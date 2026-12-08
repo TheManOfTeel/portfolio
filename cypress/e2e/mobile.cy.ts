@@ -234,18 +234,26 @@ describe('Mobile Responsiveness Tests', () => {
     });
   });
 
-  it('should clean up the viewer after repeated open and close cycles', () => {
+  it('should clean up the viewer when reopening images across project panels', () => {
     cy.viewport(1280, 900);
     cy.contains('Projects').click();
-    cy.get('mat-expansion-panel-header').contains('MDARD LPS').click();
+    cy.contains('Collapse All').click();
 
-    for (let cycle = 0; cycle < 6; cycle++) {
-      cy.get('button[aria-label="View MDARD LPS image"]').click();
+    const imageTitles = ['MDARD LPS', 'Relativity Review Center', 'MDARD LPS', 'Relativity Review Center'];
+    for (const title of imageTitles) {
+      const header = cy.contains('mat-expansion-panel-header', title);
+      header.click();
+      header.should('have.attr', 'aria-expanded', 'true');
+
+      cy.get(`button[aria-label="View ${title} image"]`).should('be.visible').click();
       cy.get('.image-viewer-zoom-toggle').click();
       cy.get('.image-viewer-zoom-toggle').click();
       cy.get('.image-viewer-header button[aria-label="Close image viewer"]').click();
       cy.get('.image-viewer-dialog').should('not.exist');
       cy.get('.cdk-overlay-backdrop').should('not.exist');
+
+      header.click();
+      header.should('have.attr', 'aria-expanded', 'false');
     }
 
     cy.get('main').should('be.visible');

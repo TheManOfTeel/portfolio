@@ -72,6 +72,23 @@ describe('AboutComponent', () => {
     cy.contains('C#').should('not.be.visible');
   });
 
+  it('should keep the summary content in sync with its expanded state', () => {
+    const summaryPanel = cy.get('mat-expansion-panel').first();
+    const header = summaryPanel.find('mat-expansion-panel-header');
+    const content = summaryPanel.find('.mat-expansion-panel-content');
+
+    header.should('have.attr', 'aria-expanded', 'true');
+    content.should('be.visible');
+
+    header.click();
+    header.should('have.attr', 'aria-expanded', 'false');
+    content.should('not.be.visible');
+
+    header.click();
+    header.should('have.attr', 'aria-expanded', 'true');
+    content.should('be.visible');
+  });
+
   it('should handle mobile layout expand/collapse buttons', () => {
     cy.viewport('iphone-6');
 

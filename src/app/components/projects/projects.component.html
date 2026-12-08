@@ -26,7 +26,7 @@
           </div>
         }
       </div>
-      <mat-accordion #accordion="matAccordion" [multi]="true">
+      <mat-accordion #accordion="matAccordion" [multi]="true" class="projects-accordion">
         <mat-expansion-panel *ngFor="let project of projects first as isFirst" [expanded]="isFirst || isCurrentlyActive(project)">
           <mat-expansion-panel-header>
             @if (stateService.isMobilePortrait()) {
