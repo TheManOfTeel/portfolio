@@ -73,6 +73,26 @@ describe('ProjectsComponent', () => {
     });
   });
 
+  it('should render MSP and MDARD accordion images in matching responsive square boxes', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const titles = ['MDARD LPS', 'Michigan State Police CAP', 'MDARD INTELS'];
+
+    for (const title of titles) {
+      const button = compiled.querySelector<HTMLButtonElement>(
+        `button[aria-label="View ${title} image"]`
+      );
+      const image = compiled.querySelector<HTMLImageElement>(
+        `button[aria-label="View ${title} image"] img`
+      );
+      expect(button).not.toBeNull();
+      expect(image).not.toBeNull();
+      expect(button?.style.width).toBe('min(100%, 250px)');
+      expect(button?.style.aspectRatio).toBe('1 / 1');
+      expect(image?.style.width).toBe('min(100%, 250px)');
+      expect(image?.style.aspectRatio).toBe('1 / 1');
+    }
+  });
+
   describe('openRepository()', () => {
     it('should open repository URL in new window', () => {
       jest.spyOn(window, 'open').mockImplementation();
