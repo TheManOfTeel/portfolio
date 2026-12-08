@@ -149,12 +149,13 @@ describe('Mobile Responsiveness Tests', () => {
           const image = content.querySelector('img') as HTMLImageElement;
           const imageRect = image.getBoundingClientRect();
           const expectedContentHeight = Math.min(height * 0.65, width * 0.7, 850);
+          const viewportWidth = pane.ownerDocument.documentElement.clientWidth;
 
           expect(contentRect.height).to.be.closeTo(expectedContentHeight, expectedContentHeight * 0.03);
           expect(imageRect.height).to.be.at.most(contentRect.height);
           expect(paneRect.top).to.be.at.least(0);
           expect(paneRect.bottom).to.be.at.most(height);
-          expect(paneRect.left + paneRect.width / 2).to.be.closeTo(width / 2, 2);
+          expect(paneRect.left + paneRect.width / 2).to.be.closeTo(viewportWidth / 2, 2);
         });
 
         cy.get('.image-viewer-header button[aria-label="Close image viewer"]').click();
