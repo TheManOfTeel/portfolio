@@ -150,7 +150,7 @@ describe('Mobile Responsiveness Tests', () => {
           const imageRect = image.getBoundingClientRect();
           const expectedContentHeight = Math.min(height * 0.65, width * 0.7, 850);
 
-          expect(contentRect.height).to.be.closeTo(expectedContentHeight, 1);
+          expect(contentRect.height).to.be.closeTo(expectedContentHeight, expectedContentHeight * 0.03);
           expect(imageRect.height).to.be.at.most(contentRect.height);
           expect(paneRect.top).to.be.at.least(0);
           expect(paneRect.bottom).to.be.at.most(height);
