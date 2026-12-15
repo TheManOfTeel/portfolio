@@ -205,18 +205,16 @@ h1, h2, h3, h4, h5, h6, p {
   overflow-wrap: anywhere;
 }
 
-@supports (-webkit-touch-callout: none) {
-  .about-accordion .mat-expansion-panel-content-wrapper,
-  .projects-accordion .mat-expansion-panel-content-wrapper {
-    height: 0;
-    overflow: hidden;
-  }
+.about-accordion .mat-expansion-panel-content-wrapper,
+.projects-accordion .mat-expansion-panel-content-wrapper {
+  height: 0;
+  overflow: hidden;
+}
 
-  .about-accordion .mat-expansion-panel.mat-expanded > .mat-expansion-panel-content-wrapper,
-  .projects-accordion .mat-expansion-panel.mat-expanded > .mat-expansion-panel-content-wrapper {
-    height: auto;
-    overflow: visible;
-  }
+.about-accordion .mat-expansion-panel.mat-expanded > .mat-expansion-panel-content-wrapper,
+.projects-accordion .mat-expansion-panel.mat-expanded > .mat-expansion-panel-content-wrapper {
+  height: auto;
+  overflow: visible;
 }
 
 .mat-expansion-panel-header {
