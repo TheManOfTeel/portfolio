@@ -863,16 +863,16 @@ ${t.map((r,o)=>`${o+1}) ${r.toString()}`).join(`
 
 .mat-expansion-panel-content-wrapper {
   display: grid;
-  grid-template-rows: 0fr;
+  grid-template-rows: minmax(0, 0fr);
   grid-template-columns: 100%;
 }
 .mat-expansion-panel-animations-enabled .mat-expansion-panel-content-wrapper {
   transition: grid-template-rows 225ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 .mat-expansion-panel.mat-expanded > .mat-expansion-panel-content-wrapper {
-  grid-template-rows: 1fr;
+  grid-template-rows: minmax(0, 1fr);
 }
-@supports not (grid-template-rows: 0fr) {
+@supports not (grid-template-rows: minmax(0, 0fr)) {
   .mat-expansion-panel-content-wrapper {
     height: 0;
   }
