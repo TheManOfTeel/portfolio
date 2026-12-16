@@ -27,7 +27,7 @@ describe('Visual Regression Tests', () => {
 
   it('should capture expanded Projects section', () => {
     cy.contains('Projects').click();
-    cy.contains('Expand All').click();
+    cy.get('app-projects').contains('Expand All').click();
     // Let accordion transitions finish before capturing.
     cy.wait(500);
     cy.screenshot('projects-expanded');

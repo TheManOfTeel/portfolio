@@ -134,37 +134,42 @@ describe('Portfolio Application E2E Tests', () => {
     });
 
     it('should display projects header and description', () => {
-      cy.contains('Notable Projects').should('be.visible');
-      cy.contains('Below are notable projects').should('be.visible');
+      cy.get('app-projects').contains('Notable Projects').should('be.visible');
+      cy.get('app-projects').contains('Below are notable projects').should('be.visible');
     });
 
     it('should display project panels', () => {
-      cy.get('mat-expansion-panel').should('have.length.greaterThan', 0);
-      cy.contains('Rhyme').should('be.visible');
+      cy.get('app-projects mat-expansion-panel').should('have.length.greaterThan', 0);
+      cy.get('app-projects').contains('Rhyme').should('be.visible');
     });
 
     it('should expand and collapse project panels', () => {
-      cy.contains('Expand All').click();
-      cy.contains('Portfolio').should('be.visible');
-      cy.contains('EHS Insight').should('be.visible');
+      cy.get('app-projects').contains('Expand All').click();
+      cy.get('app-projects').contains('Portfolio').should('be.visible');
+      cy.get('app-projects').contains('EHS Insight').should('be.visible');
 
-      cy.contains('Collapse All').click();
-      cy.contains('Rhyme').should('be.visible');
+      cy.get('app-projects').contains('Collapse All').click();
+      cy.get('app-projects').contains('Rhyme').should('be.visible');
     });
 
     it('should display project images', () => {
-      cy.get('mat-expansion-panel img').should('exist');
-      cy.get('mat-expansion-panel img').first().should('be.visible');
+      cy.get('app-projects mat-expansion-panel img').should('exist');
+      cy.get('app-projects mat-expansion-panel img').first().should('be.visible');
     });
 
     it('should have working repository links', () => {
-      cy.contains('Expand All').click();
-      cy.get('a[href*="github"]').should('have.length.greaterThan', 0);
+      cy.window().then((win) => {
+        cy.stub(win, 'open').as('openRepository');
+      });
+
+      cy.get('app-projects').contains('Expand All').click();
+      cy.get('app-projects').contains('button', 'Check it out!').first().click();
+      cy.get('@openRepository').should('be.calledWith', 'https://github.com/TheManOfTeel/RssDiscordBot', '_blank');
     });
 
     it('should display project status indicators', () => {
-      cy.contains('Active').should('be.visible');
-      cy.contains('Enterprise').should('be.visible');
+      cy.get('app-projects').contains('Active').should('be.visible');
+      cy.get('app-projects').contains('Enterprise').should('be.visible');
     });
   });
 
