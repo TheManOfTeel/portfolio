@@ -266,11 +266,11 @@ describe('Mobile Responsiveness Tests', () => {
   it('should clean up the viewer when reopening images across project panels', () => {
     cy.viewport(1280, 900);
     cy.contains('Projects').click();
-    cy.contains('Collapse All').click();
+    cy.get('app-projects').contains('Collapse All').click();
 
     const imageTitles = ['MDARD LPS', 'Relativity Review Center', 'MDARD LPS', 'Relativity Review Center'];
     for (const title of imageTitles) {
-      const header = cy.contains('mat-expansion-panel-header', title);
+      const header = cy.get('app-projects').contains('mat-expansion-panel-header', title);
       header.click();
       header.should('have.attr', 'aria-expanded', 'true');
 
