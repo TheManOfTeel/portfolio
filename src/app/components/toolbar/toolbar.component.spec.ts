@@ -135,6 +135,31 @@ describe('ToolbarComponent', () => {
       expect(projectsComponent).toBeTruthy();
     });
 
+    it('should preserve the ProjectsComponent when switching tabs', async () => {
+      const compiled = fixture.nativeElement as HTMLElement;
+      const tabLabelButtons = compiled.querySelectorAll<HTMLElement>('.mat-mdc-tab');
+
+      tabLabelButtons[1].click();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+
+      const projectsComponent = compiled.querySelector('app-projects');
+      expect(projectsComponent).toBeTruthy();
+
+      tabLabelButtons[0].click();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      expect(compiled.querySelector('app-projects')).toBe(projectsComponent);
+
+      tabLabelButtons[1].click();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      expect(compiled.querySelector('app-projects')).toBe(projectsComponent);
+    });
+
     it('should apply dark-img class to logo when in dark mode', () => {
       stateService.isDarkMode.set(true);
       fixture.detectChanges();

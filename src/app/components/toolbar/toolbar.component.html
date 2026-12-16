@@ -24,7 +24,7 @@
       </div>
     }
   </mat-toolbar>
-  <mat-tab-group [selectedIndex]="selectedTabIndex" (selectedIndexChange)="selectedTabIndex = $event">
+  <mat-tab-group [selectedIndex]="selectedTabIndex" (selectedIndexChange)="selectedTabIndex = $event" [preserveContent]="true">
     <mat-tab>
       <ng-template mat-tab-label>
         <mat-icon class="material-symbols-rounded">info</mat-icon>
